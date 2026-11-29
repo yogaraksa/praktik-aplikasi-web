@@ -30,6 +30,7 @@ final class Conflicts
 
         $other = ScheduleOverride::query()->with('course')
             ->where('type', 'rescheduled')
+            ->whereIn('status', ['pending', 'approved'])   // yang ditolak tidak menahan ruang
             ->whereDate('new_date', $newDate->toDateString())
             ->where('room_id', $roomId)
             ->where('start_time', '<', $e)
@@ -47,7 +48,7 @@ final class Conflicts
             ->where('id', '!=', $courseId)
             ->where('start_time', '<', $e)
             ->where('end_time', '>', $s)
-            ->whereDoesntHave('overrides', fn ($q) => $q->whereDate('original_date', $newDate->toDateString()))
+            ->whereDoesntHave('overrides', fn ($q) => $q->where('status', 'approved')->whereDate('original_date', $newDate->toDateString()))
             ->first();
 
         return $regular ? "jadwal rutin {$regular->name} ({$regular->start_hm}–{$regular->end_hm})" : null;

@@ -5,6 +5,7 @@ namespace App\Support;
 use App\Models\Course;
 use App\Models\ScheduleOverride;
 use App\Models\Task;
+use App\Models\User;
 use Carbon\CarbonImmutable;
 
 /**
@@ -17,16 +18,20 @@ use Carbon\CarbonImmutable;
  */
 final class WeekCalendar
 {
-    public static function build(CarbonImmutable $monday): array
+    public static function build(CarbonImmutable $monday, ?User $user = null): array
     {
         $from = $monday->toDateString();
         $to = $monday->addDays(5)->toDateString();
 
         $courses = Course::with('room')->where('is_active', true)->orderBy('start_time')->get();
         $overrides = ScheduleOverride::with(['course.room', 'room'])
+            ->where('status', 'approved')   // usulan yang masih pending/ditolak tidak mengubah kalender
             ->where(fn ($q) => $q->whereBetween('original_date', [$from, $to])->orWhereBetween('new_date', [$from, $to]))
             ->get();
-        $tasks = Task::with('course')->whereBetween('due_date', [$from, $to])->orderBy('due_date')->orderBy('due_time')->get();
+        // Tugas bersifat pribadi: tamu tidak melihat tugas siapa pun.
+        $tasks = $user
+            ? Task::with('course')->where('user_id', $user->id)->whereBetween('due_date', [$from, $to])->orderBy('due_date')->orderBy('due_time')->get()
+            : collect();
 
         $days = [];
         for ($i = 0; $i < 6; $i++) {
