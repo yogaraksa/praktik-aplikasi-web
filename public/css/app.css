@@ -1,0 +1,11 @@
+/* Tambahan untuk versi Laravel (Pertemuan 5): tabel, alert danger, badge ditiadakan */
+.table-wrap{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;background:var(--color-surface);border:1px solid var(--color-border)}
+.table th,.table td{padding:var(--sp-2) var(--sp-3);text-align:left;border-bottom:1px solid var(--color-border);font-size:var(--fs-label);vertical-align:top}
+.table th{background:var(--color-bg);color:var(--color-muted)}
+.row-actions{display:flex;gap:var(--sp-3);flex-wrap:wrap;align-items:center}.row-actions form{margin:0}
+.link-danger{background:none;border:0;padding:0;font:inherit;color:var(--color-danger);text-decoration:underline;cursor:pointer}
+.alert--danger{background:var(--color-danger-bg);color:var(--color-danger);border:1px solid var(--color-danger)}
+.badge--ditiadakan{background:var(--color-danger-bg);color:var(--color-danger);border:1px solid var(--color-danger)}
+.badge--aktif{background:var(--color-success-bg);color:var(--color-success)}.badge--nonaktif{background:var(--color-bg);color:var(--color-muted);border:1px solid var(--color-border)}
+form.task{margin-top:var(--sp-2)}.week-nav{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
