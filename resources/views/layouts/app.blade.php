@@ -1,36 +1,36 @@
-<!doctype html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Kalender') – EduSync</title>
-    <link rel="stylesheet" href="{{ asset('css/tokens.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/base.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/components.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
-</head>
-<body>
-<header class="topbar">
-    <a class="logo" href="{{ route('calendar') }}">EduSync</a>
-    <nav aria-label="Navigasi utama">
-        @foreach ([['calendar', 'calendar', 'Kalender'], ['courses.index', 'courses.*', 'Mata Kuliah'], ['rooms.index', 'rooms.*', 'Ruang'], ['overrides.index', 'overrides.*', 'Kuliah Pengganti'], ['tasks.index', 'tasks.*', 'Tugas']] as [$route, $pattern, $label])
-            <a class="nav-link" href="{{ route($route) }}" @if (request()->routeIs($pattern)) aria-current="page" @endif>{{ $label }}</a>
-        @endforeach
-    </nav>
-    <span class="pill">TI-J 2024</span>
-</header>
-<main class="container">
-    @if (session('success'))
-        <x-alert type="success">{{ session('success') }}</x-alert>
-    @endif
-    @if (session('error'))
-        <x-alert type="danger">{{ session('error') }}</x-alert>
-    @endif
-    @if ($errors->any())
-        <x-alert type="danger">Periksa kembali isian formulir: ada {{ $errors->count() }} kesalahan.</x-alert>
-    @endif
-    @yield('content')
-</main>
-<footer class="footer">EduSync · Pertemuan 5 · data dari basis data (Laravel + Eloquent)</footer>
-</body>
+<!DOCTYPE html>
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="csrf-token" content="{{ csrf_token() }}">
+
+        <title>{{ config('app.name', 'Laravel') }}</title>
+
+        <!-- Fonts -->
+        <link rel="preconnect" href="https://fonts.bunny.net">
+        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+
+        <!-- Scripts -->
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
+    </head>
+    <body class="font-sans antialiased">
+        <div class="min-h-screen bg-gray-100">
+            @include('layouts.navigation')
+
+            <!-- Page Heading -->
+            @isset($header)
+                <header class="bg-white shadow">
+                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
+                        {{ $header }}
+                    </div>
+                </header>
+            @endisset
+
+            <!-- Page Content -->
+            <main>
+                {{ $slot }}
+            </main>
+        </div>
+    </body>
 </html>
