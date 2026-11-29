@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Room;
 use App\Models\ScheduleOverride;
 use App\Models\Task;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,6 +23,8 @@ class CalendarTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Sejak Pertemuan 6 semua fitur wajib login: uji sebagai PJ Kelas (boleh semuanya).
+        $this->actingAs(User::factory()->create(['role' => 'pj_kelas']));
         Carbon::setTestNow('2026-10-07 08:00:00');   // Rabu, pekan 5-10 Okt
     }
 
@@ -84,8 +87,8 @@ class CalendarTest extends TestCase
     public function test_tasks_of_the_week_are_listed_with_status(): void
     {
         $c = Course::create(['name' => 'Komputasi Awan', 'weekday' => 2, 'start_time' => '13:00', 'end_time' => '14:40', 'room_id' => $this->room('R.105'), 'student_count' => 30]);
-        Task::create(['course_id' => $c->id, 'title' => 'Kuis Awan', 'due_date' => '2026-10-06', 'due_time' => '10:00', 'is_done' => true]);
-        Task::create(['course_id' => $c->id, 'title' => 'Tugas Besar', 'due_date' => '2026-10-20', 'due_time' => '10:00']);
+        Task::create(['user_id' => auth()->id(), 'course_id' => $c->id, 'title' => 'Kuis Awan', 'due_date' => '2026-10-06', 'due_time' => '10:00', 'is_done' => true]);
+        Task::create(['user_id' => auth()->id(), 'course_id' => $c->id, 'title' => 'Tugas Besar', 'due_date' => '2026-10-20', 'due_time' => '10:00']);
 
         $this->get('/calendar')->assertOk()->assertSee('Kuis Awan')->assertSee('1 tugas · 1 selesai')->assertDontSee('Tugas Besar');
     }

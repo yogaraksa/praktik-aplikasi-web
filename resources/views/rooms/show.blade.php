@@ -10,6 +10,6 @@
         <div class="kv"><dt>Jadwal rutin</dt><dd>@forelse ($room->courses as $c) {{ $c->name }} ({{ $c->day_name }} {{ $c->start_hm }}–{{ $c->end_hm }})<br> @empty — @endforelse</dd></div>
         <div class="kv"><dt>Pengganti</dt><dd>@forelse ($room->overrides as $o) {{ $o->course->name }} ({{ Times::label($o->new_date) }} {{ $o->start_hm }}–{{ $o->end_hm }})<br> @empty — @endforelse</dd></div>
     </dl>
-    <div class="actions"><a class="btn" href="{{ route('rooms.index') }}">Kembali</a><a class="btn btn--primary" href="{{ route('rooms.edit', $room) }}">Edit</a></div>
+    <div class="actions"><a class="btn" href="{{ route('rooms.index') }}">Kembali</a>@can('manage-class')<a class="btn btn--primary" href="{{ route('rooms.edit', $room) }}">Edit</a>@endcan</div>
 </div>
 @endsection

@@ -14,7 +14,7 @@
         <a class="btn" href="{{ route('calendar', ['week' => $monday->subWeek()->toDateString()]) }}">‹ Pekan lalu</a>
         <a class="btn" href="{{ route('calendar') }}">Hari ini</a>
         <a class="btn" href="{{ route('calendar', ['week' => $monday->addWeek()->toDateString()]) }}">Pekan depan ›</a>
-        <a class="btn btn--primary" href="{{ route('tasks.create') }}">+ Tambah Tugas</a>
+        @auth<a class="btn btn--primary" href="{{ route('tasks.create') }}">+ Tambah Tugas</a>@endauth
     </div>
 </div>
 <div class="layout">
@@ -23,7 +23,7 @@
             <div class="empty">
                 <h2>Belum ada jadwal untuk pekan ini</h2>
                 <p class="muted">Tambahkan mata kuliah rutin terlebih dahulu.</p>
-                <a class="btn btn--primary" href="{{ route('courses.create') }}">+ Tambah Mata Kuliah</a>
+                @can('manage-class')<a class="btn btn--primary" href="{{ route('courses.create') }}">+ Tambah Mata Kuliah</a>@endcan
             </div>
         @else
             <div class="week">
@@ -36,16 +36,16 @@
                                 <a class="card" href="{{ route('courses.show', $c) }}"><b>{{ $c->name }}</b><small>{{ $c->start_hm }} · {{ $c->room->name }}</small></a>
                             @elseif ($item['kind'] === 'override')
                                 @php($o = $item['override'])
-                                <a class="card card--pengganti" href="{{ route('overrides.edit', $o) }}">
+                                <div class="card card--pengganti">
                                     <x-badge kind="pengganti" /><b>{{ $c->name }}</b>
                                     <small>{{ $o->start_hm }} · {{ $o->room->name }}<br>semula {{ Times::label($o->original_date) }} {{ $c->start_hm }} · {{ $c->room->name }}</small>
-                                </a>
+                                </div>
                             @elseif ($item['kind'] === 'vacated')
                                 <div class="card card--unavailable">slot semula (kosong)<br><small>{{ $c->name }}</small></div>
                             @else
-                                <a class="card card--pengganti" href="{{ route('overrides.edit', $item['override']) }}">
+                                <div class="card card--pengganti">
                                     <x-badge kind="ditiadakan" /><b>{{ $c->name }}</b><small>{{ $item['override']->reason }}</small>
-                                </a>
+                                </div>
                             @endif
                         @endforeach
                         @foreach ($day['tasks'] as $t)
@@ -59,11 +59,15 @@
     <aside class="panel">
         <h2>Tugas Pekan</h2>
         <div class="caption">{{ $tasks->count() }} tugas · {{ $tasks->where('is_done', true)->count() }} selesai</div>
-        @forelse ($tasks as $task)
-            <x-task-item :task="$task" />
-        @empty
-            <div class="empty">Belum ada tugas.</div>
-        @endforelse
+        @guest
+            <div class="empty"><a href="{{ route('login') }}">Masuk</a> untuk melihat dan mengelola tugasmu.</div>
+        @else
+            @forelse ($tasks as $task)
+                <x-task-item :task="$task" />
+            @empty
+                <div class="empty">Belum ada tugas.</div>
+            @endforelse
+        @endguest
         <p class="caption">Legenda: <x-badge kind="rutin" /> jadwal rutin · <x-badge kind="pengganti" /> kuliah pengganti</p>
     </aside>
 </div>

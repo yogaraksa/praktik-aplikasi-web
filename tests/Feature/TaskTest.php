@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Course;
 use App\Models\Room;
 use App\Models\Task;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -18,6 +19,8 @@ class TaskTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Sejak Pertemuan 6 semua fitur wajib login: uji sebagai PJ Kelas (boleh semuanya).
+        $this->actingAs(User::factory()->create(['role' => 'pj_kelas']));
         Carbon::setTestNow('2026-10-07 08:00:00');
         $this->course = Course::create(['name' => 'Praktik Aplikasi Web', 'weekday' => 1, 'start_time' => '07:00', 'end_time' => '09:30', 'room_id' => Room::create(['name' => 'Lab 2', 'capacity' => 36])->id, 'student_count' => 32]);
     }

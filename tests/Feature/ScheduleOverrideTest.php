@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\Course;
 use App\Models\Room;
 use App\Models\ScheduleOverride;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -28,6 +29,8 @@ class ScheduleOverrideTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Sejak Pertemuan 6 semua fitur wajib login: uji sebagai PJ Kelas (boleh semuanya).
+        $this->actingAs(User::factory()->create(['role' => 'pj_kelas']));
         Carbon::setTestNow('2026-10-07 08:00:00');   // Rabu
         $this->r204 = Room::create(['name' => 'R.204', 'capacity' => 40]);
         $this->r105 = Room::create(['name' => 'R.105', 'capacity' => 40]);

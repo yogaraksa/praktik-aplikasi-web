@@ -4,12 +4,20 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Room;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 class RoomCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        // Sejak Pertemuan 6 semua fitur wajib login: uji sebagai PJ Kelas (boleh semuanya).
+        $this->actingAs(User::factory()->create(['role' => 'pj_kelas']));
+    }
 
     public function test_read_index_shows_rooms_from_database(): void
     {

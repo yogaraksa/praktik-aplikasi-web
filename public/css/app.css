@@ -9,3 +9,12 @@
 .badge--ditiadakan{background:var(--color-danger-bg);color:var(--color-danger);border:1px solid var(--color-danger)}
 .badge--aktif{background:var(--color-success-bg);color:var(--color-success)}.badge--nonaktif{background:var(--color-bg);color:var(--color-muted);border:1px solid var(--color-border)}
 form.task{margin-top:var(--sp-2)}.week-nav{display:flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap}
+
+/* Tambahan Pertemuan 6: akun, status usulan, dashboard */
+.account{display:flex;align-items:center;gap:var(--sp-2)}.account form{margin:0}.account .btn{min-height:36px}
+a.pill{text-decoration:none;color:var(--color-text)}a.pill:hover{border-color:var(--color-primary)}
+.badge--menunggu{background:var(--color-warning-bg);color:var(--color-warning);border:1px solid var(--color-warning)}
+.badge--disetujui{background:var(--color-success-bg);color:var(--color-success)}
+.badge--ditolak{background:var(--color-danger-bg);color:var(--color-danger);border:1px solid var(--color-danger)}
+.link-ok{background:none;border:0;padding:0;font:inherit;color:var(--color-success);text-decoration:underline;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--sp-3)}.stat{font-size:2rem;font-weight:800}

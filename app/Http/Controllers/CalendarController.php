@@ -16,6 +16,6 @@ class CalendarController extends Controller
             $base = CarbonImmutable::today();
         }
 
-        return view('calendar.index', WeekCalendar::build($base->startOfWeek()));
+        return view('calendar.index', WeekCalendar::build($base->startOfWeek(), $request->user()));
     }
 }

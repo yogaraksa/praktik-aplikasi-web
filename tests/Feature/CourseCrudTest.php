@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Course;
 use App\Models\Room;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -18,6 +19,8 @@ class CourseCrudTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // Sejak Pertemuan 6 semua fitur wajib login: uji sebagai PJ Kelas (boleh semuanya).
+        $this->actingAs(User::factory()->create(['role' => 'pj_kelas']));
         $this->r101 = Room::create(['name' => 'R.101', 'capacity' => 40]);
         $this->lab1 = Room::create(['name' => 'Lab 1', 'capacity' => 36]);
     }
