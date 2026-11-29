@@ -1,0 +1,27 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\User;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+
+/** Akun uji. Password hanya untuk latihan; jangan dipakai di server sungguhan. */
+class UserSeeder extends Seeder
+{
+    public function run(): void
+    {
+        $akun = [
+            ['pj@edusync.test', 'Rina Pratama', User::ROLE_PJ_KELAS],
+            ['mahasiswa@edusync.test', 'Budi Santoso', User::ROLE_MAHASISWA],
+            ['mahasiswa2@edusync.test', 'Dewi Lestari', User::ROLE_MAHASISWA],
+        ];
+
+        foreach ($akun as [$email, $name, $role]) {
+            User::updateOrCreate(
+                ['email' => $email],
+                ['name' => $name, 'password' => Hash::make('password'), 'role' => $role],
+            );
+        }
+    }
+}
