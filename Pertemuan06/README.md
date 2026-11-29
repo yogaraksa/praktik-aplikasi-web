@@ -35,11 +35,11 @@ Akun uji (password `password`): `pj@edusync.test` (PJ Kelas), `mahasiswa@edusync
 
 ## Bukti commit
 Branch `feature/auth-role` → digabung ke `main`:
-- Instal Breeze: `<hash>`
-- Migration, model, seeder: `<hash>`
-- Middleware dan route: `<hash>`
-- Policy, controller, view: `<hash>`
-- Dokumentasi dan bukti: `<hash>`
+- Instal Breeze: `deda467`
+- Migration, model, seeder: `d3a1b10`
+- Middleware dan route: `f3d5ba0`
+- Policy, controller, view: `819fd17`
+- Dokumentasi dan bukti: `c530802`
 
 ## Hasil
 `php artisan test`: ___ tes lulus (lihat `06-test-checklist.md`).
