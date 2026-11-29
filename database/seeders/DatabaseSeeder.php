@@ -8,6 +8,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call([RoomSeeder::class, CourseSeeder::class, ScheduleOverrideSeeder::class, TaskSeeder::class]);
+        // UserSeeder lebih dulu: tugas dan pengganti butuh user_id.
+        $this->call([UserSeeder::class, RoomSeeder::class, CourseSeeder::class, ScheduleOverrideSeeder::class, TaskSeeder::class]);
     }
 }

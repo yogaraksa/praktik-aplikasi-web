@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Task extends Model
 {
-    protected $fillable = ['course_id', 'title', 'due_date', 'due_time', 'note', 'is_done'];
+    protected $fillable = ['user_id', 'course_id', 'title', 'due_date', 'due_time', 'note', 'is_done'];
 
     protected function casts(): array
     {
@@ -19,6 +19,11 @@ class Task extends Model
     protected function dueTime(): Attribute
     {
         return Attribute::make(set: fn ($v) => Times::normalize($v));
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
     }
 
     public function course(): BelongsTo

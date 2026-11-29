@@ -11,7 +11,10 @@ class ScheduleOverride extends Model
 {
     public const TYPES = ['rescheduled' => 'Kuliah pengganti', 'cancelled' => 'Kelas ditiadakan'];
 
-    protected $fillable = ['course_id', 'type', 'original_date', 'new_date', 'start_time', 'end_time', 'room_id', 'reason'];
+    public const STATUSES = ['pending' => 'Menunggu', 'approved' => 'Disetujui', 'rejected' => 'Ditolak'];
+
+    /** user_id & status TIDAK diambil dari input form: diisi controller dari pengguna yang login. */
+    protected $fillable = ['user_id', 'status', 'course_id', 'type', 'original_date', 'new_date', 'start_time', 'end_time', 'room_id', 'reason'];
 
     protected function casts(): array
     {
@@ -31,6 +34,16 @@ class ScheduleOverride extends Model
     public function room(): BelongsTo
     {
         return $this->belongsTo(Room::class);
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function isPending(): bool
+    {
+        return $this->status === 'pending';
     }
 
     public function course(): BelongsTo
