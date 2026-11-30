@@ -48,4 +48,4 @@ Branch `feature/auth-role` → digabung ke `main`:
 Perbaikan setelah review (kebocoran halaman ruang, bentrok jadwal rutin vs pengganti, penjaga PJ Kelas terakhir, terjemahan) ada pada commit berpesan `fix: tutup kebocoran /rooms ...`; rinciannya di `07-keputusan-dan-batasan.md`.
 
 ## Hasil
-`php artisan test`: **103 tes lulus** (90 tes sebelum review + 13 tes perbaikan di `tests/Feature/HardeningTest.php`). Rinciannya di `06-test-checklist.md`.
+`php artisan test`: **107 tes lulus** (90 tes sebelum review + 13 tes perbaikan di `tests/Feature/HardeningTest.php`). Rinciannya di `06-test-checklist.md`.

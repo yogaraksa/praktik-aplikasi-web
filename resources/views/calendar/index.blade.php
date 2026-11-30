@@ -3,7 +3,7 @@
 @section('content')
 @php
     use App\Support\Times;
-    $first = $days[0]['date']; $last = $days[5]['date'];
+    $first = $days[0]['date']; $last = $days[6]['date'];
 @endphp
 <div class="page-head">
     <div>

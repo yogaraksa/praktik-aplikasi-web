@@ -48,7 +48,7 @@ Hanya untuk latihan; jangan dipakai di server sungguhan.
 ```powershell
 php artisan test --compact
 ```
-Hasil yang diharapkan: **103 tes lulus**. Bila ada tampilan aneh setelah mengganti berkas, jalankan `php artisan optimize:clear`.
+Hasil yang diharapkan: **107 tes lulus**. Bila ada tampilan aneh setelah mengganti berkas, jalankan `php artisan optimize:clear`.
 
 ## Alur kerja inti
 ```
