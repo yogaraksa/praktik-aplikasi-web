@@ -1,7 +1,7 @@
 # 06 – Checklist Pengujian End-to-End
 
 Akun: `pj@edusync.test`, `mahasiswa@edusync.test`, `mahasiswa2@edusync.test` (password `password`). Pakai dua profil browser (atau satu biasa dan satu incognito).
-Kolom **Hasil** diisi setelah dicoba sendiri (ganti ☐ dengan ✅ atau ❌). Kolom **Tes otomatis** menunjukkan tes di `tests/Feature/AccessTest.php` yang membuktikan skenario yang sama.
+Kolom **Hasil**: ✅ = sudah dicoba dan sesuai harapan, ❌ = gagal. Kolom **Tes otomatis** menunjukkan tes di `tests/Feature/AccessTest.php` yang membuktikan skenario yang sama.
 
 | No | Skenario | Akun | Hasil yang diharapkan | Tes otomatis | Hasil |
 |---|---|---|---|---|---|
@@ -23,5 +23,7 @@ Kolom **Hasil** diisi setelah dicoba sendiri (ganti ☐ dengan ✅ atau ❌). Ko
 Tambahan yang diuji otomatis: mahasiswa tidak bisa menyetujui/menolak (`test_mahasiswa_cannot_approve_or_reject`), usulan yang sudah diputuskan tidak bisa diputuskan ulang (`test_already_reviewed_proposal_cannot_be_reviewed_again`), tugas bersifat pribadi (`test_task_owner_is_set_from_login_and_tasks_are_private`), tamu tidak melihat tugas siapa pun (`test_guest_sees_no_tasks_in_calendar`), dan tombol mengikuti peran (`test_buttons_follow_role`).
 
 ## Hasil `php artisan test`
-Di lingkungan uji pembuatan paket: **90 tes lulus, 345 assertions** (47 tes Pertemuan 5, 20 tes hak akses, 23 tes bawaan Breeze).
-Hasil di komputerku: 90 tes lulus` (isi setelah menjalankan).
+**103 tes lulus** (378 assertions): 47 tes Pertemuan 5, 20 tes hak akses (`AccessTest`), 23 tes bawaan Breeze, dan 13 tes perbaikan setelah review (`HardeningTest`).
+Sebelum perbaikan review: 90 tes lulus di komputerku dan di lingkungan uji pembuatan paket.
+
+Baris 8 di tabel: bukti manual berupa daftar yang tidak menampilkan usulan mahasiswa lain; proteksi 403 untuk URL yang diketik langsung dibuktikan tes otomatis `test_other_students_proposal_edit_is_403`.

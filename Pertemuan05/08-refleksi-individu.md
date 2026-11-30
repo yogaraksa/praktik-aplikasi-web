@@ -13,4 +13,4 @@ Nama: Muhammad Raihandhika Yogaraksa · NIM: 24051130045 · Kelas: TI-J 2024
 5. **Masalah saat menghubungkan UI dengan database dan perbaikannya?**
    (a) Perbandingan jam sebagai teks membuat slot yang bersambung terdeteksi bentrok; diperbaiki dengan menyimpan semua jam `HH:MM:SS` lewat mutator model. (b) Kolom "Catatan" tugas pada versi statis tidak pernah tersimpan; sekarang tersimpan di kolom `note`. (c) Beberapa tes awal ternyata tidak menguji apa-apa karena teks yang dicari tidak pernah muncul; diganti dengan penghitungan elemen yang pasti.
 6. **Kontribusi dan bukti commit?**
-   Mengerjakan Pertemuan 5 secara individu: skema database, model, seeder, CRUD, validasi dan bentrok, tampilan Blade, tes, dan dokumentasi. Bukti: branch `feature/database-crud`, hash commit: ……………
+   Mengerjakan Pertemuan 5 secara individu: skema database, model, seeder, CRUD, validasi dan bentrok, tampilan Blade, tes, dan dokumentasi. Bukti: branch `feature/database-crud`, hash commit: `9354f8f` (kode) dan `abe1d06` (dokumentasi)

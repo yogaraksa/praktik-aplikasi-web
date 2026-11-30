@@ -2,7 +2,7 @@
 
 Nama: Muhammad Raihandhika Yogaraksa · NIM: 24051130045 · Kelas: TI-J 2024
 
-Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian di MySQL dijalankan terpisah oleh mahasiswa (lihat `PANDUAN-LANGKAH.md`).
+Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian hanya dilakukan di SQLite; uji di MySQL belum dilakukan.
 
 ## Hasil uji otomatis
 `php artisan test` → **47 tes lulus** (170 pengecekan). Rincian per berkas: CalendarTest 8, CourseCrudTest 11, ExampleTest 1, RoomCrudTest 5, ScheduleOverrideTest 15, TaskTest 6, Unit\ExampleTest 1 (bawaan Laravel).
@@ -24,9 +24,9 @@ Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 
 | 12 | Kalender memakai data DB | pengganti menimpa slot hanya pada tanggalnya | Sudah | `CalendarTest`; screenshot 20 |
 | 13 | Responsif mobile 390 px | tabel dan form tidak meluber | Sudah | 9 halaman diuji di 390 dan 1280 px |
 | 14 | Error console browser | tidak ada | Sudah | 0 error pada alur desktop dan mobile |
-| 15 | Dijalankan di MySQL | migrasi, seed, dan CRUD berjalan | Belum | diisi mahasiswa setelah uji di MySQL |
+| 15 | Dijalankan di MySQL | migrasi, seed, dan CRUD berjalan | Belum | tidak dilakukan; seluruh uji memakai SQLite |
 
 ## Catatan
-- Pengujian di sandbox memakai SQLite (basis data bawaan repo). Kode memakai fitur standar Eloquent dan Schema Builder, namun uji di MySQL belum dilakukan oleh pengembang; item 15 harus diisi mahasiswa.
+- Pengujian di sandbox memakai SQLite (basis data bawaan repo). Kode memakai fitur standar Eloquent dan Schema Builder, namun uji di MySQL belum dilakukan oleh pengembang; item 15 belum dikerjakan.
 - Perbandingan jam diseragamkan ke format `HH:MM:SS` (mutator model). Temuan saat uji: tanpa normalisasi, SQLite membandingkan `14:40:00` dengan `14:40` sebagai teks dan menganggap slot yang bersambung sebagai bentrok.
-- Otorisasi peran (Korti) belum ada; setiap pengunjung dapat mengelola jadwal. Ini sesuai cakupan Pertemuan 5 dan dijadwalkan pada pertemuan berikutnya.
+- Otorisasi peran (PJ Kelas) belum ada; setiap pengunjung dapat mengelola jadwal. Ini sesuai cakupan Pertemuan 5 dan dijadwalkan pada pertemuan berikutnya.

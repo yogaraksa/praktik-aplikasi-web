@@ -18,5 +18,5 @@ Input form bisa dipalsukan. Kalau `user_id` dari form, mahasiswa bisa membuat us
 Breeze menimpa `routes/web.php` dan `layouts/app.blade.php`. Setelah instal, `php artisan test` menunjukkan 40 dari 70 tes gagal (404) karena route EduSync hilang. Perbaikannya: menyusun ulang `routes/web.php` dengan tiga grup (khusus PJ Kelas, publik, wajib login) dan tetap memuat `routes/auth.php`, serta mengembalikan layout EduSync. Dua hal yang membantu: commit snapshot sebelum instal dan menjalankan tes sesudahnya.
 
 **6. Kontribusi dan bukti commit.**
-Pekerjaan individu. Branch `feature/auth-role`: instal Breeze (`deda467`), migration/model/seeder (`d3a1b10`), middleware dan route (`f3d5ba0`), policy/controller/view (`<819fd17>`), dokumentasi dan bukti (`<c530802>`).
+Pekerjaan individu. Branch `feature/auth-role`: instal Breeze (`deda467`), migration/model/seeder (`d3a1b10`), middleware dan route (`f3d5ba0`), policy/controller/view/tes (`819fd17`), dokumentasi dan bukti (`c530802`), dan perbaikan cek bentrok serta kalender (`d69123a`).
 Catatan penggunaan alat bantu: kerangka kode paket ini disusun dengan bantuan AI; saya yang menjalankan, menguji manual dan otomatis, memahami alurnya, dan mengomitnya sendiri.

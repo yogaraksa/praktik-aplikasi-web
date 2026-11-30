@@ -2,7 +2,7 @@
 
 Nama: Muhammad Raihandhika Yogaraksa · NIM: 24051130045 · Kelas: TI-J 2024
 
-Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian di MySQL dijalankan terpisah oleh mahasiswa (lihat `PANDUAN-LANGKAH.md`).
+Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian hanya dilakukan di SQLite; uji di MySQL belum dilakukan.
 
 Perintah: `php artisan migrate:fresh --seed` (atau `php artisan db:seed` setelah migrasi).
 `DatabaseSeeder` memanggil `RoomSeeder` → `CourseSeeder` → `ScheduleOverrideSeeder` → `TaskSeeder` (urutan mengikuti kunci asing). Seeder memakai `updateOrCreate`, sehingga dapat dijalankan berulang tanpa data ganda.

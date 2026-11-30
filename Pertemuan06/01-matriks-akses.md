@@ -46,3 +46,6 @@ Relasi: User 1—N ScheduleOverride, User 1—N Task, Course 1—N ScheduleOverr
 - Usulan `pending` dan `approved` **menahan ruang** (dihitung pada cek bentrok); `rejected` **membebaskan** ruang dan jam.
 - Kalender hanya menampilkan pengganti yang `approved`.
 - Usulan yang sudah diputuskan tidak bisa diputuskan lagi (policy `review` mensyaratkan `pending`).
+- Halaman publik `/rooms` dan `/rooms/{id}` hanya menghitung dan menampilkan pengganti yang `approved`; usulan `pending` dan `rejected` tidak terlihat tamu.
+- Menambah atau mengubah mata kuliah rutin ditolak bila ruang dan jamnya sudah dipegang kuliah pengganti (`pending`/`approved`) pada tanggal mendatang di hari yang sama; mengubah hari ditolak selama masih ada pengganti atau pembatalan yang akan datang.
+- PJ Kelas terakhir tidak bisa menghapus akunnya sendiri.

@@ -15,6 +15,7 @@ EduSync kini punya akun. Tamu hanya melihat kalender, mata kuliah, dan ruang. Ma
 | `04-middleware-route/` | Middleware `role`, alias, `routes/web.php` |
 | `05-policy-approval/` | Policy, controller, Gate, alur persetujuan, `AccessTest` |
 | `06-test-checklist.md` | 14 skenario uji dan tes otomatis pendukungnya |
+| `07-keputusan-dan-batasan.md` | Keputusan desain, perbaikan setelah review, dan batasan yang diketahui |
 | `bukti/` | Tangkapan layar |
 | `08-refleksi-individu.md` | Refleksi |
 
@@ -25,11 +26,13 @@ Kode lengkap ada di repositori (`app/`, `routes/`, `database/`, `resources/`, `t
 git pull
 composer install
 npm install
+npm run build
 copy .env.example .env
 php artisan key:generate
 php artisan migrate:fresh --seed
 php artisan serve
 ```
+Buka `http://127.0.0.1:8000` (server harus tetap berjalan; hentikan dengan `Ctrl+C`).
 Akun uji (password `password`): `pj@edusync.test` (PJ Kelas), `mahasiswa@edusync.test`, `mahasiswa2@edusync.test`.
 `.env` tidak ikut di-commit; password pada seeder hanya untuk latihan.
 
@@ -38,8 +41,11 @@ Branch `feature/auth-role` → digabung ke `main`:
 - Instal Breeze: `deda467`
 - Migration, model, seeder: `d3a1b10`
 - Middleware dan route: `f3d5ba0`
-- Policy, controller, view: `819fd17`
+- Policy, controller, view, tes: `819fd17`
 - Dokumentasi dan bukti: `c530802`
+- Perbaikan cek bentrok dan kalender (`app/Support`): `d69123a`
+
+Perbaikan setelah review (kebocoran halaman ruang, bentrok jadwal rutin vs pengganti, penjaga PJ Kelas terakhir, terjemahan) ada pada commit berpesan `fix: tutup kebocoran /rooms ...`; rinciannya di `07-keputusan-dan-batasan.md`.
 
 ## Hasil
-`php artisan test`: ___ tes lulus (lihat `06-test-checklist.md`).
+`php artisan test`: **103 tes lulus** (90 tes sebelum review + 13 tes perbaikan di `tests/Feature/HardeningTest.php`). Rinciannya di `06-test-checklist.md`.

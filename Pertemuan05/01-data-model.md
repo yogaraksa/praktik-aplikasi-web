@@ -2,7 +2,7 @@
 
 Nama: Muhammad Raihandhika Yogaraksa · NIM: 24051130045 · Kelas: TI-J 2024
 
-Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian di MySQL dijalankan terpisah oleh mahasiswa (lihat `PANDUAN-LANGKAH.md`).
+Lingkungan uji: Laravel 13.29.0 · PHP 8.5.13 · SQLite (bawaan repo) · 26 Nov 2026. Pengujian hanya dilakukan di SQLite; uji di MySQL belum dilakukan.
 
 ## Pemetaan studi kasus modul ke EduSync
 Modul memakai contoh peminjaman ruang. EduSync memakai pola yang sama pada domain jadwal kuliah:
@@ -82,7 +82,7 @@ rooms 1 ──< courses 1 ──< schedule_overrides >── 1 rooms
 1. Ruang menjadi entitas sendiri (sebelumnya teks bebas), sehingga bisa divalidasi kapasitas dan ketersediaannya.
 2. `schedule_overrides` memakai `original_date` (tanggal jadwal rutin yang digantikan) dan `new_date`. Pada versi statis, tanggal semula hanya tersirat dari hari mata kuliah.
 3. Tipe `cancelled` menutup kriteria "kelas ditiadakan" (US-02) yang belum ada pada Pertemuan 4.
-4. Peran Korti dan kode kelas belum dimodelkan; autentikasi dan otorisasi direncanakan pada pertemuan berikutnya.
+4. Peran PJ Kelas dan kode kelas belum dimodelkan; autentikasi dan otorisasi direncanakan pada pertemuan berikutnya.
 
 ## Aturan integritas
 - Hapus `courses` otomatis menghapus pengganti dan tugasnya (cascade).
