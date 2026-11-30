@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ProfileUpdateRequest;
+use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -47,6 +48,11 @@ class ProfileController extends Controller
         ]);
 
         $user = $request->user();
+
+        // Kelas harus selalu punya minimal satu PJ Kelas; peran ini tidak bisa dipulihkan lewat aplikasi.
+        if ($user->isPjKelas() && User::where('role', User::ROLE_PJ_KELAS)->count() <= 1) {
+            return Redirect::route('profile.edit')->with('error', 'Kamu PJ Kelas terakhir, akun tidak bisa dihapus. Tunjuk PJ Kelas lain lebih dulu.');
+        }
 
         Auth::logout();
 

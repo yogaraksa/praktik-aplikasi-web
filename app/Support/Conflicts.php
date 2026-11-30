@@ -22,6 +22,24 @@ final class Conflicts
             ->first();
     }
 
+    /**
+     * Jadwal rutin (baru/diubah) vs kuliah pengganti yang MENAHAN ruang (pending/approved) pada tanggal mendatang
+     * yang jatuh di hari yang sama. Pengganti milik mata kuliah itu sendiri diabaikan.
+     */
+    public static function courseVsOverride(int $weekday, int $roomId, string $start, string $end, ?int $ignoreCourseId = null): ?ScheduleOverride
+    {
+        return ScheduleOverride::query()->with('course')
+            ->where('type', 'rescheduled')
+            ->whereIn('status', ['pending', 'approved'])
+            ->where('room_id', $roomId)
+            ->whereDate('new_date', '>=', today()->toDateString())
+            ->where('start_time', '<', Times::normalize($end))
+            ->where('end_time', '>', Times::normalize($start))
+            ->when($ignoreCourseId, fn ($q) => $q->where('course_id', '!=', $ignoreCourseId))
+            ->get()
+            ->first(fn (ScheduleOverride $o) => $o->new_date->dayOfWeekIso === $weekday);
+    }
+
     /** Bentrok untuk kuliah pengganti: dengan pengganti lain, atau jadwal rutin yang slotnya tidak sedang digantikan. */
     public static function override(CarbonInterface $newDate, int $roomId, string $start, string $end, int $courseId, ?int $ignoreOverrideId = null): ?string
     {

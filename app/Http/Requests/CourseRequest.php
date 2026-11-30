@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use App\Models\Room;
 use App\Support\Conflicts;
+use App\Support\Times;
 use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -65,6 +66,20 @@ class CourseRequest extends FormRequest
             $clash = Conflicts::course((int) $this->weekday, $room->id, $this->start_time, $this->end_time, $this->route('course')?->id);
             if ($clash) {
                 $v->errors()->add('room_id', "Ruang {$room->name} bentrok dengan {$clash->name} ({$clash->day_name} {$clash->start_hm}–{$clash->end_hm}).");
+
+                return;
+            }
+            $held = Conflicts::courseVsOverride((int) $this->weekday, $room->id, $this->start_time, $this->end_time, $this->route('course')?->id);
+            if ($held) {
+                $v->errors()->add('room_id', "Ruang {$room->name} sudah dipakai kuliah pengganti {$held->course->name} pada ".Times::label($held->new_date)." ({$held->start_hm}–{$held->end_hm}).");
+
+                return;
+            }
+            // Mengubah hari akan membuat pengganti/pembatalan yang akan datang tidak cocok lagi dengan hari kuliah rutin.
+            $course = $this->route('course');
+            if ($course && (int) $this->weekday !== $course->weekday
+                && $course->overrides()->whereDate('original_date', '>=', today()->toDateString())->exists()) {
+                $v->errors()->add('weekday', 'Mata kuliah ini punya kuliah pengganti atau pembatalan yang akan datang. Hapus dulu atau jangan ubah harinya.');
             }
         }];
     }

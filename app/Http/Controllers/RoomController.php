@@ -9,7 +9,8 @@ class RoomController extends Controller
 {
     public function index()
     {
-        $rooms = Room::withCount(['courses', 'overrides'])->orderBy('name')->get();
+        // Halaman ini publik: usulan yang masih menunggu atau ditolak tidak boleh ikut terhitung.
+        $rooms = Room::withCount(['courses', 'overrides as overrides_count' => fn ($q) => $q->where('status', 'approved')])->orderBy('name')->get();
 
         return view('rooms.index', compact('rooms'));
     }
@@ -28,7 +29,7 @@ class RoomController extends Controller
 
     public function show(Room $room)
     {
-        $room->load(['courses', 'overrides.course']);
+        $room->load(['courses', 'overrides' => fn ($q) => $q->where('status', 'approved')->with('course')]);
 
         return view('rooms.show', compact('room'));
     }
