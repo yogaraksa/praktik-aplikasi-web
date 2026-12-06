@@ -9,4 +9,6 @@ php artisan migrate --force
 php artisan edusync:seed-awal
 
 export PHP_CLI_SERVER_WORKERS="${PHP_CLI_SERVER_WORKERS:-4}"
-exec php -S "0.0.0.0:${PORT:-8080}" -t public vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
+# Router bawaan Laravel memakai folder kerja sebagai folder public, jadi server harus jalan dari public/.
+cd public
+exec php -S "0.0.0.0:${PORT:-8080}" ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php
