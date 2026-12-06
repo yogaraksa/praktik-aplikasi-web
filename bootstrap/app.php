@@ -13,6 +13,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Di belakang proxy Railway (HTTPS): percayai header X-Forwarded-*.
+        $middleware->trustProxies(at: '*');
+
         // Alias "role" → dipakai di route: ->middleware('role:pj_kelas')
         $middleware->alias([
             'role' => EnsureUserHasRole::class,

@@ -6,7 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
-/** Akun uji. Password hanya untuk latihan; jangan dipakai di server sungguhan. */
+/** Akun uji. Password dari config('edusync.seed_password'); di produksi diatur lewat SEED_PASSWORD. */
 class UserSeeder extends Seeder
 {
     public function run(): void
@@ -20,7 +20,7 @@ class UserSeeder extends Seeder
         foreach ($akun as [$email, $name, $role]) {
             User::updateOrCreate(
                 ['email' => $email],
-                ['name' => $name, 'password' => Hash::make('password'), 'role' => $role],
+                ['name' => $name, 'password' => Hash::make(config('edusync.seed_password')), 'role' => $role],
             );
         }
     }
